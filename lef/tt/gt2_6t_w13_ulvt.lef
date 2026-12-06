@@ -2166,6 +2166,70 @@ MACRO gt2_6t_dffasync_x4_w13_ulvt
   END
 END gt2_6t_dffasync_x4_w13_ulvt
 
+MACRO gt2_6t_dlatchn_x1_w13_ulvt
+  CLASS CORE  ;
+  ORIGIN 0 0 ;
+  SYMMETRY X Y ;
+  SITE gt2_6t ;
+  FOREIGN gt2_6t_dlatchn_x1_w13_ulvt 0 0 ;
+  SIZE 0.42 BY 0.144 ;
+  PIN CLK
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 0.35 0.014 0.364 0.13 ;
+    END
+  END CLK
+  PIN D
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 0.056 0.014 0.07 0.13 ;
+    END
+  END D
+  PIN Q
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 0.392 0.014 0.406 0.13 ;
+    END
+  END Q
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER BPR ;
+        RECT 0 0.128 0.42 0.16 ;
+    END
+  END vdd
+  PIN vss
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER BPR ;
+        RECT 0 -0.016 0.42 0.016 ;
+    END
+  END vss
+  OBS
+    LAYER M0 ;
+      RECT 0.094 0.018 0.284 0.03 ;
+      RECT 0.325 0.018 0.368 0.03 ;
+      RECT 0.052 0.042 0.095 0.054 ;
+      RECT 0.115 0.042 0.326 0.054 ;
+      RECT 0.031 0.066 0.389 0.078 ;
+      RECT 0.094 0.09 0.137 0.102 ;
+      RECT 0.157 0.09 0.2 0.102 ;
+      RECT 0.387 0.09 0.411 0.102 ;
+      RECT 0.01 0.114 0.221 0.126 ;
+    LAYER M1 ;
+      RECT 0.098 0.014 0.112 0.106 ;
+      RECT 0.182 0.038 0.196 0.106 ;
+  END
+END gt2_6t_dlatchn_x1_w13_ulvt
+
 MACRO gt2_6t_filler_w13_ulvt
   CLASS CORE  ;
   ORIGIN 0 0 ;
