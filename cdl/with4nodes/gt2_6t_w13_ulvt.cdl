@@ -400,6 +400,27 @@ MM15 net49 net54 vss vss nmos_ulvt W=0.013u L=0.014u M=1
 .ends gt2_6t_dffasync_x4_w13_ulvt
 
 
+.subckt gt2_6t_dlatchn_x1_w13_ulvt CLK D Q vdd vss
+*.PININFO CLK:I D:I Q:O vdd:B vss:B
+MM0 clkn CLK vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM1 clkn CLK vss vss nmos_ulvt W=0.013u L=0.014u M=1
+MM2 clkb clkn vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM3 clkb clkn vss vss nmos_ulvt W=0.013u L=0.014u M=1
+MM4 xp D vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM5 mid clkb xp vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM6 xn D vss vss nmos_ulvt W=0.013u L=0.014u M=1
+MM7 mid clkn xn vss nmos_ulvt W=0.013u L=0.014u M=1
+MM8 yp midn vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM9 mid clkn yp vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM10 yn midn vss vss nmos_ulvt W=0.013u L=0.014u M=1
+MM11 mid clkb yn vss nmos_ulvt W=0.013u L=0.014u M=1
+MM12 midn mid vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM13 midn mid vss vss nmos_ulvt W=0.013u L=0.014u M=1
+MM14 Q mid vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
+MM15 Q mid vss vss nmos_ulvt W=0.013u L=0.014u M=1
+.ends gt2_6t_dlatchn_x1_w13_ulvt
+
+
 .subckt gt2_6t_inv_x1_w13_ulvt A Y vdd vss
 *.PININFO A:I Y:O vdd:B vss:B
 MM0 Y A vdd vdd pmos_ulvt W=0.013u L=0.014u M=1
