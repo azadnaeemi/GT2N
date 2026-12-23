@@ -1,0 +1,94 @@
+# GT2N front-end + M0/M1 DRC subset for KLayout, transcribed from the GT2N ICV runset
+# (icv_runset/Include/gt2.{act,gate,dummy,gcut,npsel,bpr,vbpr,sdcon,vsd,vg,m0,v0,m1}.drc.rs, GT2N BSD-3).
+# UNVERIFIED AGAINST THE OFFICIAL ICV DECK: rule values copied from the runset text; checks re-implemented with
+# KLayout primitives (projection checks for directional rules, projection_limits(0,0) for corner-to-corner rules).
+# Not transcribed: layer-must-not-bend rules (generator draws rectangles only), DUMMY.5 (truncated in the runset),
+# Vt implant rules, M2+.
+#   klayout -b -r gt2n_fe.drc -rd input=cell.gds -rd report=out.lyrdb [-rd topcell=NAME]
+source($input, $topcell)
+report("GT2N transcribed DRC (unverified against ICV)", $report)
+deep
+
+act   = input(2, 0)
+gate  = input(3, 0)
+dummy = input(4, 0)
+gcut  = input(5, 0)
+nsel  = input(6, 0)
+psel  = input(7, 0)
+bpr   = input(8, 0)
+vbpr  = input(9, 0)
+sdcon = input(10, 0)
+vsd   = input(11, 0)
+vg    = input(12, 0)
+m0    = input(20, 0)
+v0    = input(22, 0)
+m1    = input(25, 0)
+
+h = lambda { |l| l.edges.with_angle(0) }     # horizontal edges
+v = lambda { |l| l.edges.with_angle(90) }    # vertical edges
+corner = projection_limits(0, 0.0001)
+
+# ACT
+act.width(0.008, projection).output("ACT.1", "ACT vertical width >= 8 nm")
+v.call(act).width(0.084, projection).output("ACT.2", "ACT horizontal width >= 84 nm")
+h.call(act).space(0.030, projection).output("ACT.3", "ACT vertical spacing >= 30 nm")
+h.call(act).separation(h.call(bpr), 0.010, projection).output("ACT.BPR.1", "ACT-BPR vertical spacing >= 10 nm")
+# GATE / DUMMY / GCUT
+gate.without_bbox_width(0.014).output("GATE.1", "GATE width == 14 nm")
+v.call(gate).space(0.028, projection).output("GATE.2", "GATE horizontal spacing >= 28 nm (== 28 in the deck)")
+dummy.without_bbox_width(0.014).output("DUMMY.1", "DUMMY width == 14 nm")
+(dummy - gate).output("DUMMY.2/4", "DUMMY must coincide with GATE")
+h.call(gcut).width(0.010, projection).output("GCUT.1", "GCUT vertical width >= 10 nm")
+gcut.interacting(act).output("GCUT.8", "GCUT may not interact with ACT")
+h.call(gcut).separation(h.call(act), 0.010, projection).output("GCUT.ACT.1", "GCUT-ACT vertical spacing >= 10 nm")
+# select
+(nsel & psel).output("NSEL.PSEL.1", "NSEL and PSEL overlap")
+h.call(nsel).enclosing(h.call(act & nsel), 0.015, projection).output("NSEL.3", "ACT enclosure by NSEL >= 15 nm")
+h.call(psel).enclosing(h.call(act & psel), 0.015, projection).output("PSEL.3", "ACT enclosure by PSEL >= 15 nm")
+# BPR / VBPR
+vbpr.without_bbox_height(0.011).output("VBPR.1", "VBPR height == 11 nm")
+vbpr.without_bbox_width(0.016).output("VBPR.2", "VBPR width == 16 nm")
+vbpr.overlapping(gcut).output("VBPR.3", "VBPR interacts with GCUT")
+vbpr.not_inside(sdcon).output("VBPR.4", "VBPR outside SDCON")
+# SDCON
+sdcon.without_bbox_width(0.016).output("SDCON.1", "SDCON width == 16 nm")
+h.call(sdcon).space(0.020, projection).output("SDCON.2", "SDCON tip-to-tip >= 20 nm")
+h.call(sdcon).enclosing(h.call(act & sdcon), 0.005, projection).output("SDCON.ACT.1", "SDCON past ACT >= 5 nm")
+v.call(sdcon).separation(v.call(gate), 0.006, projection).output("SDCON.GATE.1", "SDCON-GATE spacing >= 6 nm (== 6)")
+# VSD
+vsd.without_bbox_width(0.013).output("VSD.1", "VSD width == 13 nm")
+vsd.without_bbox_height(0.012).output("VSD.2", "VSD height == 12 nm")
+vsd.not_inside(sdcon).output("VSD.4", "VSD outside SDCON")
+vsd.not_inside(m0).output("VSD.5", "VSD outside M0")
+v.call(sdcon).enclosing(v.call(vsd), 0.001, projection).output("VSD.SDCON.1", "VSD enclosure by SDCON >= 1 nm")
+v.call(m0).enclosing(v.call(vsd), 0.004, projection).output("VSD.M0.1", "VSD enclosure by M0 >= 4 nm")
+# VG
+vg.without_bbox_width(0.014).output("VG.1", "VG width == 14 nm")
+vg.without_bbox_height(0.012).output("VG.2", "VG height == 12 nm")
+vg.overlapping(gcut + dummy).output("VG.3", "VG interacts with GCUT or DUMMY")
+vg.not_inside(gate).output("VG.5", "VG outside GATE")
+vg.not_inside(m0).output("VG.M0.1", "VG outside M0")
+v.call(m0).enclosing(v.call(vg), 0.004, projection).output("VG.M0.2", "VG enclosure by M0 >= 4 nm")
+# M0
+m0.without_bbox_height(0.012).output("M0.1", "M0 height == 12 nm")
+v.call(m0).width(0.024, projection).output("M0.2", "M0 horizontal width >= 24 nm")
+h.call(m0).space(0.012, projection).output("M0.3", "M0 vertical spacing >= 12 nm")
+v.call(m0).space(0.017, projection).output("M0.4", "M0 tip-to-tip >= 17 nm")
+m0.space(0.015, euclidian, corner).output("M0.5", "M0 corner-to-corner >= 15 nm")
+# V0
+v0.without_bbox_width(0.014).output("V0.1", "V0 width == 14 nm")
+v0.without_bbox_height(0.012).output("V0.2", "V0 height == 12 nm")
+v0.not_inside(m0).output("V0.4", "V0 outside M0")
+v0.not_inside(m1).output("V0.5", "V0 outside M1")
+v0.space(0.018, euclidian, corner).output("V0.6", "V0 corner-to-corner >= 18 nm")
+v.call(v0).space(0.014, projection).output("V0.7", "V0 spacing on the same M0 track >= 14 nm")
+v.call(m0).enclosing(v.call(v0), 0.004, projection).output("V0.M0.1", "V0 enclosure by M0 >= 4 nm")
+h.call(m1).enclosing(h.call(v0), 0.004, projection).output("V0.M1.1", "V0 enclosure by M1 >= 4 nm")
+(v.call(v0) - v.call(m1)).output("V0.7a", "V0 vertical edges must align with M1")
+(h.call(v0) - h.call(m0)).output("V0.8", "V0 horizontal edges must align with M0")
+# M1
+v.call(m1).width(0.014, projection).output("M1.1", "M1 width >= 14 nm")
+h.call(m1).width(0.028, projection).output("M1.2", "M1 length >= 28 nm")
+v.call(m1).space(0.014, projection).output("M1.3", "M1 horizontal spacing >= 14 nm")
+h.call(m1).space(0.020, projection).output("M1.4", "M1 tip-to-tip >= 20 nm")
+m1.space(0.016, euclidian, corner).output("M1.5", "M1 corner-to-corner >= 16 nm")

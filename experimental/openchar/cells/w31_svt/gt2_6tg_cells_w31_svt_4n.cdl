@@ -1,0 +1,248 @@
+* generated cells for the GT2N 2 nm template (w31 svt); not part of GT2N. Layouts unverified against the official ICV deck.
+.subckt gt2_6tg_aoi21_x2_w31_svt A1 A2 B Y vdd vss
+*.PININFO A1:I A2:I B:I Y:O vdd:B vss:B
+MP0 vdd A1 s0p_i3 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 vdd A2 s0p_i3 vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 s0p_i3 B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd A1 s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 vdd A2 s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s0p_i4 B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN6 Y A1 s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN7 s0n_i1 A2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN8 Y B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 Y A1 s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN10 s0n_i2 A2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN11 Y B vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_aoi21_x2_w31_svt
+.subckt gt2_6tg_aoi222_x1_w31_svt A1 A2 B1 B2 C1 C2 Y vdd vss
+*.PININFO A1:I A2:I B1:I B2:I C1:I C2:I Y:O vdd:B vss:B
+MP0 vdd A1 s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 vdd A2 s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 s0p_i4 B1 s0p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 s0p_i4 B2 s0p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s0p_i5 C1 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s0p_i5 C2 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN6 Y A1 s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN7 s0n_i1 A2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN8 Y B1 s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s0n_i2 B2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 Y C1 s0n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s0n_i3 C2 vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_aoi222_x1_w31_svt
+.subckt gt2_6tg_aoi22_x2_w31_svt A1 A2 B1 B2 Y vdd vss
+*.PININFO A1:I A2:I B1:I B2:I Y:O vdd:B vss:B
+MP0 vdd A1 s0p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 vdd A2 s0p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 s0p_i5 B1 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 s0p_i5 B2 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 vdd A1 s0p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 vdd A2 s0p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s0p_i6 B1 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s0p_i6 B2 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN8 Y A1 s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s0n_i1 A2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 Y B1 s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s0n_i2 B2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN12 Y A1 s0n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s0n_i3 A2 vss vss nmos_svt W=0.031u L=0.014u M=1
+MN14 Y B1 s0n_i4 vss nmos_svt W=0.031u L=0.014u M=1
+MN15 s0n_i4 B2 vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_aoi22_x2_w31_svt
+.subckt gt2_6tg_ha_x1_w31_svt A B CO S vdd vss
+*.PININFO A:I B:I CO:O S:O vdd:B vss:B
+MP0 vdd A con vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 vdd B con vdd pmos_svt W=0.031u L=0.014u M=1
+MN2 con A s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN3 s0n_i1 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MP4 vdd con CO vdd pmos_svt W=0.031u L=0.014u M=1
+MN5 CO con vss vss nmos_svt W=0.031u L=0.014u M=1
+MP6 vdd A s2p_i2 vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s2p_i2 B on vdd pmos_svt W=0.031u L=0.014u M=1
+MN8 on A vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 on B vss vss nmos_svt W=0.031u L=0.014u M=1
+MP10 vdd A s3p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP11 vdd B s3p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP12 s3p_i4 on S vdd pmos_svt W=0.031u L=0.014u M=1
+MN13 S A s3n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN14 s3n_i3 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN15 S on vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_ha_x1_w31_svt
+.subckt gt2_6tg_icg_x1_w31_svt CLK E GCLK vdd vss
+*.PININFO CLK:I E:I GCLK:O vdd:B vss:B
+MP0 vdd CLK ckn vdd pmos_svt W=0.031u L=0.014u M=1
+MN1 ckn CLK vss vss nmos_svt W=0.031u L=0.014u M=1
+MP2 vdd E s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd ckn s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s1p_i4 l s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s1p_i4 CLK s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s1p_i5 E ln vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s1p_i5 l ln vdd pmos_svt W=0.031u L=0.014u M=1
+MN8 ln E s1n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s1n_i1 ckn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 ln l s1n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s1n_i2 CLK vss vss nmos_svt W=0.031u L=0.014u M=1
+MN12 ln E s1n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s1n_i3 l vss vss nmos_svt W=0.031u L=0.014u M=1
+MP14 vdd ln l vdd pmos_svt W=0.031u L=0.014u M=1
+MN15 l ln vss vss nmos_svt W=0.031u L=0.014u M=1
+MP16 vdd CLK gn vdd pmos_svt W=0.031u L=0.014u M=1
+MP17 vdd l gn vdd pmos_svt W=0.031u L=0.014u M=1
+MN18 gn CLK s3n_i6 vss nmos_svt W=0.031u L=0.014u M=1
+MN19 s3n_i6 l vss vss nmos_svt W=0.031u L=0.014u M=1
+MP20 vdd gn GCLK vdd pmos_svt W=0.031u L=0.014u M=1
+MN21 GCLK gn vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_icg_x1_w31_svt
+.subckt gt2_6tg_icg_x2_w31_svt CLK E GCLK vdd vss
+*.PININFO CLK:I E:I GCLK:O vdd:B vss:B
+MP0 vdd CLK ckn vdd pmos_svt W=0.031u L=0.014u M=1
+MN1 ckn CLK vss vss nmos_svt W=0.031u L=0.014u M=1
+MP2 vdd E s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd ckn s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s1p_i4 l s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s1p_i4 CLK s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s1p_i5 E ln vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s1p_i5 l ln vdd pmos_svt W=0.031u L=0.014u M=1
+MN8 ln E s1n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s1n_i1 ckn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 ln l s1n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s1n_i2 CLK vss vss nmos_svt W=0.031u L=0.014u M=1
+MN12 ln E s1n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s1n_i3 l vss vss nmos_svt W=0.031u L=0.014u M=1
+MP14 vdd ln l vdd pmos_svt W=0.031u L=0.014u M=1
+MN15 l ln vss vss nmos_svt W=0.031u L=0.014u M=1
+MP16 vdd CLK gn vdd pmos_svt W=0.031u L=0.014u M=1
+MP17 vdd l gn vdd pmos_svt W=0.031u L=0.014u M=1
+MN18 gn CLK s3n_i6 vss nmos_svt W=0.031u L=0.014u M=1
+MN19 s3n_i6 l vss vss nmos_svt W=0.031u L=0.014u M=1
+MP20 vdd gn GCLK vdd pmos_svt W=0.031u L=0.014u M=1
+MP21 vdd gn GCLK vdd pmos_svt W=0.031u L=0.014u M=1
+MN22 GCLK gn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN23 GCLK gn vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_icg_x2_w31_svt
+.subckt gt2_6tg_latch_x1_w31_svt E D Q vdd vss
+*.PININFO E:I D:I Q:O vdd:B vss:B
+MP0 vdd E en vdd pmos_svt W=0.031u L=0.014u M=1
+MN1 en E vss vss nmos_svt W=0.031u L=0.014u M=1
+MP2 vdd D s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd E s1p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s1p_i4 q s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s1p_i4 en s1p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s1p_i5 D qn vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s1p_i5 q qn vdd pmos_svt W=0.031u L=0.014u M=1
+MN8 qn D s1n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s1n_i1 E vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 qn q s1n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s1n_i2 en vss vss nmos_svt W=0.031u L=0.014u M=1
+MN12 qn D s1n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s1n_i3 q vss vss nmos_svt W=0.031u L=0.014u M=1
+MP14 vdd qn q vdd pmos_svt W=0.031u L=0.014u M=1
+MN15 q qn vss vss nmos_svt W=0.031u L=0.014u M=1
+MP16 vdd qn Q vdd pmos_svt W=0.031u L=0.014u M=1
+MN17 Q qn vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_latch_x1_w31_svt
+.subckt gt2_6tg_maj3_x1_w31_svt A B C Y vdd vss
+*.PININFO A:I B:I C:I Y:O vdd:B vss:B
+MP0 vdd A s0p_i3 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 s0p_i3 B yn vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 vdd C s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 s0p_i4 A yn vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s0p_i4 B yn vdd pmos_svt W=0.031u L=0.014u M=1
+MN5 yn A s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN6 s0n_i1 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN7 yn C s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN8 s0n_i2 A vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 s0n_i2 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MP10 vdd yn Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN11 Y yn vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_maj3_x1_w31_svt
+.subckt gt2_6tg_nand3_x2_w31_svt A B C Y vdd vss
+*.PININFO A:I B:I C:I Y:O vdd:B vss:B
+MP0 vdd A Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 vdd B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 vdd C Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd A Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 vdd B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 vdd C Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN6 Y A s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN7 s0n_i1 B s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN8 s0n_i2 C vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 Y A s0n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN10 s0n_i3 B s0n_i4 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s0n_i4 C vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_nand3_x2_w31_svt
+.subckt gt2_6tg_nor3_x2_w31_svt A B C Y vdd vss
+*.PININFO A:I B:I C:I Y:O vdd:B vss:B
+MP0 vdd A s0p_i1 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 s0p_i1 B s0p_i2 vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 s0p_i2 C Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd A s0p_i3 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s0p_i3 B s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 s0p_i4 C Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN6 Y A vss vss nmos_svt W=0.031u L=0.014u M=1
+MN7 Y B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN8 Y C vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 Y A vss vss nmos_svt W=0.031u L=0.014u M=1
+MN10 Y B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN11 Y C vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_nor3_x2_w31_svt
+.subckt gt2_6tg_oai21_x2_w31_svt A1 A2 B Y vdd vss
+*.PININFO A1:I A2:I B:I Y:O vdd:B vss:B
+MP0 vdd A1 s0p_i3 vdd pmos_svt W=0.031u L=0.014u M=1
+MP1 s0p_i3 A2 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP2 vdd B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP3 vdd A1 s0p_i4 vdd pmos_svt W=0.031u L=0.014u M=1
+MP4 s0p_i4 A2 Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 vdd B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN6 Y A1 s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN7 Y A2 s0n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN8 s0n_i1 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN9 Y A1 s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN10 Y A2 s0n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN11 s0n_i2 B vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_oai21_x2_w31_svt
+.subckt gt2_6tg_xnor2_x2_w31_svt A B Y vdd vss
+*.PININFO A:I B:I Y:O vdd:B vss:B
+MP0 vdd A an vdd pmos_svt W=0.031u L=0.014u M=1
+MN1 an A vss vss nmos_svt W=0.031u L=0.014u M=1
+MP2 vdd B bn vdd pmos_svt W=0.031u L=0.014u M=1
+MN3 bn B vss vss nmos_svt W=0.031u L=0.014u M=1
+MP4 vdd A s2p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 vdd bn s2p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s2p_i5 an Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s2p_i5 B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP8 vdd A s2p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP9 vdd bn s2p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP10 s2p_i6 an Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP11 s2p_i6 B Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN12 Y A s2n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s2n_i1 bn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN14 Y an s2n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN15 s2n_i2 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN16 Y A s2n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN17 s2n_i3 bn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN18 Y an s2n_i4 vss nmos_svt W=0.031u L=0.014u M=1
+MN19 s2n_i4 B vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_xnor2_x2_w31_svt
+.subckt gt2_6tg_xor2_x2_w31_svt A B Y vdd vss
+*.PININFO A:I B:I Y:O vdd:B vss:B
+MP0 vdd A an vdd pmos_svt W=0.031u L=0.014u M=1
+MN1 an A vss vss nmos_svt W=0.031u L=0.014u M=1
+MP2 vdd B bn vdd pmos_svt W=0.031u L=0.014u M=1
+MN3 bn B vss vss nmos_svt W=0.031u L=0.014u M=1
+MP4 vdd A s2p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP5 vdd B s2p_i5 vdd pmos_svt W=0.031u L=0.014u M=1
+MP6 s2p_i5 an Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP7 s2p_i5 bn Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP8 vdd A s2p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP9 vdd B s2p_i6 vdd pmos_svt W=0.031u L=0.014u M=1
+MP10 s2p_i6 an Y vdd pmos_svt W=0.031u L=0.014u M=1
+MP11 s2p_i6 bn Y vdd pmos_svt W=0.031u L=0.014u M=1
+MN12 Y A s2n_i1 vss nmos_svt W=0.031u L=0.014u M=1
+MN13 s2n_i1 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN14 Y an s2n_i2 vss nmos_svt W=0.031u L=0.014u M=1
+MN15 s2n_i2 bn vss vss nmos_svt W=0.031u L=0.014u M=1
+MN16 Y A s2n_i3 vss nmos_svt W=0.031u L=0.014u M=1
+MN17 s2n_i3 B vss vss nmos_svt W=0.031u L=0.014u M=1
+MN18 Y an s2n_i4 vss nmos_svt W=0.031u L=0.014u M=1
+MN19 s2n_i4 bn vss vss nmos_svt W=0.031u L=0.014u M=1
+.ends gt2_6tg_xor2_x2_w31_svt
